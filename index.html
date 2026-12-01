@@ -194,6 +194,9 @@ select,.inp{width:100%;min-height:46px;font-size:16px;padding:8px 14px 4px;borde
 .mzt .btn,.mzw .btn{background:#fff;color:#0d1230;border-color:#fff;margin-top:6px}
 .mzw{align-items:center;justify-content:center;gap:8px;padding:16px;background:rgba(13,18,48,.88)}
 .mzt[hidden],.mzw[hidden]{display:none}
+.mzp{background:rgba(13,18,48,.62)}
+.hp{display:inline-flex;gap:3px}.hp svg{width:24px;height:22px}.hp.hit{animation:hit .35s}
+@keyframes hit{30%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
 .mzbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 18px;border-top:1.5px solid var(--rule)}
 .mzk{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--mute)}
 .mzk svg{width:28px;height:28px;opacity:.3;transition:opacity .3s,transform .3s}
@@ -273,7 +276,7 @@ footer{padding:28px max(5vw,16px);border-top:1.5px solid var(--rule);display:fle
 <body>
 <header class="nav">
   <a class="brand" href="#top" aria-label="Aaron Rodrigues, back to top">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M2 32h60M32 2v60" stroke="var(--red)" stroke-width="7"/><circle cx="32" cy="32" r="22" fill="var(--card)" stroke="var(--ink)" stroke-width="6"/><text x="32" y="40" text-anchor="middle" font-size="21" font-weight="800" fill="var(--ink)" font-family="Overpass,sans-serif">AR</text></svg>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M2 32h60M32 2v60" stroke-width="7" style="stroke:var(--red)"/><circle cx="32" cy="32" r="22" stroke-width="6" style="fill:var(--card);stroke:var(--ink)"/><text x="32" y="40" text-anchor="middle" font-size="21" font-weight="800" font-family="Overpass,sans-serif" style="fill:var(--ink)">AR</text></svg>
     <span>Aaron Rodrigues</span>
   </a>
   <nav aria-label="Sections"><ul>
@@ -304,9 +307,9 @@ footer{padding:28px max(5vw,16px);border-top:1.5px solid var(--rule);display:fle
       <path class="ln" pathLength="1" style="--d:.35s;stroke:var(--red)" d="M250 -80V40L400 190V470L520 590V800"/>
       <path class="ln" pathLength="1" style="--d:.6s;stroke:var(--purple)" d="M-900 560H200L600 160H1300"/>
       <g class="ring" id="ring"></g>
-      <circle cx="400" cy="330" r="150" fill="var(--card)" stroke="var(--ink)" stroke-width="6"/>
+      <circle cx="400" cy="330" r="150" stroke-width="6" style="fill:var(--card);stroke:var(--ink)"/>
       <image href="assets/aaron.jpg" x="270" y="200" width="260" height="260" clip-path="url(#ph)" preserveAspectRatio="xMidYMid slice"/>
-      <circle cx="400" cy="330" r="130" fill="none" stroke="var(--ink)" stroke-width="3"/>
+      <circle cx="400" cy="330" r="130" fill="none" stroke-width="3" style="stroke:var(--ink)"/>
       <a class="st" href="#j-nus" style="--d:1.1s"><circle cx="150" cy="330" r="11"/><text class="sn" x="150" y="294" text-anchor="middle">NUS Computing</text><text class="sd" x="150" y="312" text-anchor="middle">Aug 2023</text></a>
       <a class="st" href="#p-case99" style="--d:1.2s"><circle cx="50" cy="560" r="11"/><text class="sn" x="50" y="596" text-anchor="middle">Case-99</text><text class="sd" x="50" y="614" text-anchor="middle">2024</text></a>
       <a class="st" href="#p-pawpatrol" style="--d:1.3s"><circle cx="170" cy="560" r="11"/><text class="sn" x="170" y="596" text-anchor="middle">PawPatrol</text><text class="sd" x="170" y="614" text-anchor="middle">2024</text></a>
@@ -428,18 +431,20 @@ footer{padding:28px max(5vw,16px);border-top:1.5px solid var(--rule);display:fle
         <div class="mz">
           <canvas id="mzc" tabindex="0" aria-label="Case-99 Level 2 maze. Use the arrow keys or WASD to move Avery."></canvas>
           <div class="mzt" id="mzt"><img src="assets/case99.jpg" alt="Case-99 main menu: a night street of houses under a starry sky" width="912" height="491" loading="lazy">
-            <div><b>Case-99 · Level 2</b><span>Find the key, then make it to the door.</span><button class="btn pri" type="button" id="mzgo">Play Level 2</button></div></div>
-          <div class="mzw" id="mzw" hidden><b>Level complete!</b><span id="mzres"></span><button class="btn pri sm" type="button" id="mzagain">Play again</button></div>
+            <div><b>Case-99 · Level 2</b><span>Find the key and reach the door. Two guards patrol the maze: stay out of their sight.</span><button class="btn pri" type="button" id="mzgo">Play Level 2</button></div></div>
+          <div class="mzw" id="mzw" hidden><b id="mzwt">Level complete!</b><span id="mzres"></span><button class="btn pri sm" type="button" id="mzagain">Play again</button></div>
+          <div class="mzw mzp" id="mzp" hidden><b>Paused</b><span>Click the maze or press an arrow key to keep playing.</span></div>
         </div>
         <div class="mzbar">
           <span class="mzk" id="mzk"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="16" r="7" fill="#f4b400" stroke="#6b4a00" stroke-width="2"/><circle cx="10" cy="16" r="2.6" fill="#fff"/><path d="M16 14h13v4h-3v4h-3v-4h-2v3h-3v-3h-2z" fill="#f4b400" stroke="#6b4a00" stroke-width="1.5"/></svg><span>No key yet</span></span>
+          <span class="hp" id="mzhp" aria-label="Health"></span>
           <span id="mztime">0.0 s</span>
           <p class="mzhint">Arrow keys or WASD</p>
           <div class="dpad" id="dpad" aria-label="Move Avery">
             <button type="button" data-d="up" aria-label="Up">▲</button><button type="button" data-d="left" aria-label="Left">◀</button><button type="button" data-d="down" aria-label="Down">▼</button><button type="button" data-d="right" aria-label="Right">▶</button>
           </div>
         </div>
-        <p class="note pad" style="padding-top:4px">A browser re-creation of Level 2, using the maze and Avery sprite from the game's own files.</p>
+        <p class="note pad" style="padding-top:4px">A browser re-creation of Level 2, using the maze, Avery and the skeleton guard sprites from the game's own files. The guards' patrol and chase behaviour was written for this demo.</p>
       </div>
     </article>
 
@@ -462,7 +467,7 @@ footer{padding:28px max(5vw,16px);border-top:1.5px solid var(--rule);display:fle
 </div></section>
 
 <section class="band end" id="contact"><div class="wrap">
-  <svg class="term rv s" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 0V70" stroke="var(--orange)" stroke-width="14" stroke-dasharray="14 10"/><path d="M30 76H90" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/><circle cx="60" cy="60" r="14" fill="var(--card)" stroke="var(--ink)" stroke-width="5"/></svg>
+  <svg class="term rv s" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 0V70" stroke-width="14" stroke-dasharray="14 10" style="stroke:var(--orange)"/><path d="M30 76H90" stroke-width="10" stroke-linecap="round" style="stroke:var(--ink)"/><circle cx="60" cy="60" r="14" stroke-width="5" style="fill:var(--card);stroke:var(--ink)"/></svg>
   <h2 class="rv">Next stop: your team</h2>
   <p class="lede rv" style="--dl:100ms">I graduate from NUS in December 2026 and I'm looking for full-stack software engineering roles from February 2027. Email is the quickest way to reach me.</p>
   <div class="cta rv" style="--dl:200ms">
@@ -488,7 +493,7 @@ const ring = $('#ring');
 let dots = '';
 for (let i = 0; i < 44; i++) {
   const a = i / 44 * Math.PI * 2, x = 400 + Math.cos(a) * 163, y = 330 + Math.sin(a) * 163;
-  dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 2 ? 3 : 4.5}" fill="${i % 2 ? 'var(--blue)' : 'var(--purple)'}"/>`;
+  dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 2 ? 3 : 4.5}" style="fill:${i % 2 ? 'var(--blue)' : 'var(--purple)'}"/>`;
 }
 ring.innerHTML = dots;
 
@@ -688,31 +693,49 @@ $('#ppc').innerHTML = examples.map(x => `<button class="chip" type="button">${es
 $('#ppc').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; ppi.value = b.textContent; ppi.focus(); });
 ppRender();
 
-/* ---------- Case-99 demo: Level 2 maze from the game's own art ---------- */
+/* ---------- Case-99 demo: Level 2 maze from the game's own art, with two patrolling guards ---------- */
 {
   /* walls as [x, y, w, h, kind] in 12px cells of the 1200px Level 2 maze image; kind 1 inner, 2 outer, 3 door frame */
   const R = [[43,5,2,11,3],[55,5,2,11,3],[3,14,40,2,2],[57,14,39,2,2],[3,16,2,70,2],[14,16,2,9,1],[55,16,2,8,1],[94,16,2,70,2],[16,23,29,2,1],[69,24,2,16,1],[43,25,2,15,1],[5,32,30,2,1],[45,32,24,2,1],[81,32,13,2,1],[25,40,2,34,1],[55,41,2,33,1],[13,47,12,2,1],[27,47,18,2,1],[57,48,37,2,1],[43,57,2,7,1],[69,57,2,6,1],[27,61,8,2,1],[57,61,12,2,1],[5,62,9,2,1],[45,62,10,2,1],[81,62,13,2,1],[14,72,11,2,1],[35,72,20,2,1],[70,73,12,2,1],[70,75,2,9,1],[5,84,38,2,2],[43,84,2,14,3],[55,84,2,14,3],[57,84,37,2,2]];
   const X0 = 3, Y0 = 5, V = 93, HB = 4.6, SPD = 24, START = {x: 47.7, y: 6.5};
   const KEY = {x: 91.4, y: 52.6}, DOOR = {x: 45, y: 88, w: 10, h: 2};
   const COL = {1: '#444', 2: '#a0a0a0', 3: '#7a5446'};
+  /* guards walk back and forth between two points; tune pace and sight here */
+  const POSTS = [{a: {x: 12, y: 76.7}, b: {x: 62, y: 76.7}}, {a: {x: 60, y: 51.6}, b: {x: 85, y: 51.6}}];
+  const PATROL = 8, CHASE = 16, RANGE = 22, HALF = .56, NOTICE = .35, GIVE_UP = 2.5, HIT_R = 5.2, TICK = .6, MAXHP = 6;
+  const HEART = 'M12 21C12 21 1 14 1 7C1 3.5 3.8 1 7 1C9.2 1 11 2.3 12 4C13 2.3 14.8 1 17 1C20.2 1 23 3.5 23 7C23 14 12 21 12 21Z';
+
   const grid = new Uint8Array(10000);
   for (const [x, y, w, h] of R) for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) grid[(y + j) * 100 + x + i] = 1;
-  const cv = $('#mzc'), g = cv.getContext('2d'), mzt = $('#mzt'), mzw = $('#mzw');
-  const mz = {x: START.x, y: START.y, key: false, play: false, won: false, t0: 0, face: 1, moving: false, keys: new Set(), raf: 0, last: 0, seen: false};
+  /* guards stay inside the maze walls; fitG marks cells where a guard's body fits */
+  const solidG = (cx, cy) => cx < 5 || cx >= 94 || cy < 16 || cy >= 84 || grid[cy * 100 + cx] === 1;
+  const fitG = new Uint8Array(10000);
+  for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) {
+    let ok = 1;
+    for (let j = 0; j < 5 && ok; j++) for (let i = 0; i < 5; i++) if (solidG(x + i, y + j)) { ok = 0; break; }
+    fitG[y * 100 + x] = ok;
+  }
+  const cv = $('#mzc'), g = cv.getContext('2d'), mzt = $('#mzt'), mzw = $('#mzw'), mzp = $('#mzp');
+  const mz = {x: START.x, y: START.y, key: false, play: false, over: false, paused: false, el: 0, face: 1, moving: false,
+    keys: new Set(), raf: 0, last: 0, vis: false, hp: MAXHP, hurt: 0, flash: 0};
+  const guards = POSTS.map(p => ({p}));
   const spr = new Image(); spr.src = 'assets/avery.png'; spr.onload = () => draw();
+  const skel = new Image(); skel.src = 'assets/skeleton.png'; skel.onload = () => draw();
   const status = t => { $('#mzs').textContent = t; };
 
+  /* ---- collision ---- */
   function solid(cx, cy) {
     if (cx < X0 || cx >= X0 + V || cy < Y0 || cy >= Y0 + V) return true;
     if (grid[cy * 100 + cx]) return true;
     if ((cy < 14 || cy >= 86) && (cx < 45 || cx >= 55)) return true;
     return !mz.key && cy >= DOOR.y && cy < DOOR.y + DOOR.h && cx >= DOOR.x && cx < DOOR.x + DOOR.w;
   }
-  function hits(x, y) {
+  function boxHits(x, y, fn) {
     for (let cy = Math.floor(y); cy <= Math.floor(y + HB - 1e-6); cy++)
-      for (let cx = Math.floor(x); cx <= Math.floor(x + HB - 1e-6); cx++) if (solid(cx, cy)) return true;
+      for (let cx = Math.floor(x); cx <= Math.floor(x + HB - 1e-6); cx++) if (fn(cx, cy)) return true;
     return false;
   }
+  const hits = (x, y) => boxHits(x, y, solid), hitsG = (x, y) => boxHits(x, y, solidG);
   function moveAxis(d, ax) {
     const s = Math.sign(d);
     for (let left = Math.abs(d); left > 0; left -= .2) {
@@ -728,7 +751,117 @@ ppRender();
       if (!hits(mz.x + ox + (ax === 'x' ? st : 0), mz.y + oy + (ax === 'y' ? st : 0)) && !hits(mz.x + nx, mz.y + ny)) { mz.x += nx; mz.y += ny; return; }
     }
   }
-  function step(dt) {
+
+  /* ---- sight: walls block rays ---- */
+  const wallAt = (x, y) => { const cx = Math.floor(x), cy = Math.floor(y); return cx < X0 || cy < Y0 || cx >= X0 + V || cy >= Y0 + V || grid[cy * 100 + cx] === 1; };
+  function ray(ox, oy, a, max) {
+    const c = Math.cos(a), s = Math.sin(a); let d = 0;
+    while (d < max && !wallAt(ox + c * d, oy + s * d)) d += .4;
+    return Math.min(d, max);
+  }
+  const angDiff = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+  function sees(e, px, py) {
+    const ox = e.x + HB / 2, oy = e.y + HB / 2, dx = px - ox, dy = py - oy, L = Math.hypot(dx, dy);
+    if (L > RANGE || angDiff(Math.atan2(dy, dx), e.ang) > HALF) return false;
+    for (let d = 0; d < L; d += .4) if (wallAt(ox + dx * d / L, oy + dy * d / L)) return false;
+    return true;
+  }
+
+  /* ---- guard pathfinding (breadth-first search over cells where a guard fits) ---- */
+  const prev = new Int32Array(10000), Q = new Int32Array(10000);
+  function nearFit(x, y) {
+    const rx = Math.round(x), ry = Math.round(y);
+    for (let r = 0; r <= 3; r++) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) {
+      const cx = rx + i, cy = ry + j;
+      if (cx >= 0 && cy >= 0 && cx < 96 && cy < 96 && fitG[cy * 100 + cx]) return cy * 100 + cx;
+    }
+    return -1;
+  }
+  function route(fx, fy, tx, ty) {
+    const s = nearFit(fx, fy), t = nearFit(tx, ty);
+    if (s < 0 || t < 0) return null;
+    prev.fill(-1); prev[s] = s; let h = 0, n = 0; Q[n++] = s;
+    while (h < n) {
+      const c = Q[h++]; if (c === t) break;
+      for (const d of [1, -1, 100, -100]) {
+        const nb = c + d;
+        if (nb < 0 || nb >= 10000 || Math.abs((nb % 100) - (c % 100)) > 1 || prev[nb] !== -1 || !fitG[nb]) continue;
+        prev[nb] = c; Q[n++] = nb;
+      }
+    }
+    if (prev[t] === -1) return null;
+    const out = [];
+    for (let c = t; c !== s; c = prev[c]) out.push([c % 100, (c / 100) | 0]);
+    out.push([s % 100, (s / 100) | 0]);
+    return out.reverse();
+  }
+  function turn(e, target, rate, dt) {
+    const d = Math.atan2(Math.sin(target - e.ang), Math.cos(target - e.ang)), m = rate * dt;
+    e.ang += Math.abs(d) < m ? d : Math.sign(d) * m;
+  }
+  function stepToward(e, tx, ty, sp, dt) {
+    const dx = tx - e.x, dy = ty - e.y, L = Math.hypot(dx, dy);
+    if (L < .05) return true;
+    const m = Math.min(L, sp * dt), vx = dx / L * m, vy = dy / L * m;
+    if (!hitsG(e.x + vx, e.y)) e.x += vx;
+    if (!hitsG(e.x, e.y + vy)) e.y += vy;
+    e.moving = true;
+    return L <= sp * dt;
+  }
+  function follow(e, sp, dt) {
+    const P = e.path; if (!P || P.length < 2) return false;
+    while (e.pi < P.length - 1 && Math.hypot(P[e.pi][0] - e.x, P[e.pi][1] - e.y) < .7) e.pi++;
+    const [tx, ty] = P[e.pi];
+    stepToward(e, tx, ty, sp, dt); turn(e, Math.atan2(ty - e.y, tx - e.x), 9, dt);
+    return e.pi === P.length - 1 && Math.hypot(tx - e.x, ty - e.y) < .3;
+  }
+  function resetGuards() {
+    for (const e of guards) Object.assign(e, {x: e.p.a.x, y: e.p.a.y, to: 'b', state: 'patrol', wait: .6, sus: 0, seen: 0, lost: 0,
+      path: null, pi: 1, repath: 0, ang: Math.atan2(e.p.b.y - e.p.a.y, e.p.b.x - e.p.a.x), moving: false, atk: false, flip: 1});
+  }
+  function updGuard(e, dt, t) {
+    const px = mz.x + HB / 2, py = mz.y + HB / 2, dist = Math.hypot(px - e.x - HB / 2, py - e.y - HB / 2);
+    const see = sees(e, px, py);
+    e.moving = false; e.atk = false;
+    if (e.state !== 'chase') {
+      e.sus = Math.max(0, Math.min(1, e.sus + (see ? dt / NOTICE : -dt / .8)));
+      if (e.sus >= 1) { e.state = 'chase'; e.seen = t; e.repath = 0; status('A guard spotted you! Run!'); }
+    }
+    if (e.state === 'patrol') {
+      const goal = e.p[e.to], from = e.p[e.to === 'b' ? 'a' : 'b'];
+      if (e.wait > 0) { e.wait -= dt; if (e.wait < .7) turn(e, Math.atan2(goal.y - from.y, goal.x - from.x), 4.5, dt); return; }
+      if (stepToward(e, goal.x, goal.y, PATROL, dt)) { e.to = e.to === 'b' ? 'a' : 'b'; e.wait = 1.2; }
+      else turn(e, Math.atan2(goal.y - e.y, goal.x - e.x), 6, dt);
+    } else if (e.state === 'chase') {
+      if (see) e.seen = t;
+      if (t - e.seen > GIVE_UP) { e.state = 'lost'; e.lost = 1.5; e.sus = 0; status('You lost them. Keep moving.'); return; }
+      if (dist < HIT_R) { e.atk = true; turn(e, Math.atan2(py - e.y - HB / 2, px - e.x - HB / 2), 12, dt); return; }
+      e.repath -= dt;
+      if (e.repath <= 0 || !e.path) { e.path = route(e.x, e.y, mz.x, mz.y); e.pi = 1; e.repath = .25; }
+      if (!follow(e, CHASE, dt) && !e.path) { stepToward(e, mz.x, mz.y, CHASE, dt); turn(e, Math.atan2(mz.y - e.y, mz.x - e.x), 9, dt); }
+    } else if (e.state === 'lost') {
+      e.lost -= dt; e.ang += dt * 2.4;
+      if (e.lost <= 0) { e.state = 'back'; e.path = null; }
+    } else if (e.state === 'back') {
+      const home = e.p[e.to];
+      if (!e.path) { e.path = route(e.x, e.y, home.x, home.y); e.pi = 1; }
+      if (!e.path || follow(e, PATROL * 1.25, dt) || Math.hypot(home.x - e.x, home.y - e.y) < 1.2) { e.state = 'patrol'; e.path = null; }
+    }
+    if (Math.abs(Math.cos(e.ang)) > .25) e.flip = Math.cos(e.ang) < 0 ? -1 : 1;
+  }
+
+  /* ---- player ---- */
+  function hearts(hit) {
+    let h = '';
+    for (let i = 0; i < 3; i++) {
+      const v = Math.max(0, Math.min(2, mz.hp - i * 2));
+      h += `<svg viewBox="0 0 24 22" aria-hidden="true"><defs><clipPath id="hc${i}"><rect width="${v * 12}" height="22"/></clipPath></defs><path d="${HEART}" fill="#e9e6dc" stroke="#8a1c0a" stroke-width="1.5"/><path d="${HEART}" fill="#e8452a" clip-path="url(#hc${i})"/></svg>`;
+    }
+    const el = $('#mzhp'); el.innerHTML = h; el.setAttribute('aria-label', `Health: ${mz.hp / 2} of 3 hearts`);
+    if (hit) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); }
+  }
+  function step(dt, t) {
+    mz.el += dt; mz.flash = Math.max(0, mz.flash - dt);
     const k = mz.keys; let dx = 0, dy = 0;
     if (k.has('left')) dx--; if (k.has('right')) dx++; if (k.has('up')) dy--; if (k.has('down')) dy++;
     mz.moving = !!(dx || dy);
@@ -740,8 +873,20 @@ ppRender();
       mz.key = true; $('#mzk').classList.add('got'); $('#mzk span').textContent = 'Key in inventory';
       status('Got the key! Now head for the door at the bottom.');
     }
-    if (mz.y >= 92) win();
+    let caught = false;
+    for (const e of guards) { updGuard(e, dt, t); if (e.atk) caught = true; }
+    if (caught) {
+      mz.hurt += dt;
+      if (mz.hurt >= TICK) {
+        mz.hurt = 0; mz.hp--; mz.flash = .3; hearts(true);
+        if (mz.hp <= 0) return end(false);
+        status('Ouch! Get away from them!');
+      }
+    } else mz.hurt = Math.max(0, mz.hurt - dt);
+    if (mz.y >= 92) end(true);
   }
+
+  /* ---- drawing ---- */
   function drawKey(x, y) {
     g.save(); g.translate(x, y); g.rotate(-.6);
     g.fillStyle = 'rgba(244,180,0,.22)'; g.beginPath(); g.arc(0, 0, 3.4, 0, Math.PI * 2); g.fill();
@@ -752,63 +897,116 @@ ppRender();
     g.fillStyle = '#fff'; g.beginPath(); g.arc(-1.6, 0, .42, 0, Math.PI * 2); g.fill();
     g.restore();
   }
+  function drawCone(e) {
+    const ox = e.x + HB / 2, oy = e.y + HB / 2, n = 24;
+    g.beginPath(); g.moveTo(ox, oy);
+    for (let i = 0; i <= n; i++) { const a = e.ang - HALF + 2 * HALF * i / n, d = ray(ox, oy, a, RANGE); g.lineTo(ox + Math.cos(a) * d, oy + Math.sin(a) * d); }
+    g.closePath();
+    g.fillStyle = e.state === 'chase' ? 'rgba(232,69,42,.3)' : `rgba(246,${Math.round(196 - 60 * e.sus)},35,${(.2 + .14 * e.sus).toFixed(2)})`;
+    g.fill();
+  }
+  function shadow(x, y) { g.fillStyle = 'rgba(0,0,0,.16)'; g.beginPath(); g.ellipse(x, y - .2, 2, .7, 0, 0, Math.PI * 2); g.fill(); }
+  function drawGuard(e, now) {
+    const fx = e.x + HB / 2, fy = e.y + HB, ph = 7.4, pw = ph * 25 / 26;
+    shadow(fx, fy);
+    const f = e.moving ? 2 + Math.floor(now / (e.state === 'chase' ? 90 : 150)) % 4 : Math.floor(now / 450) % 2;
+    const lunge = e.atk && !reduce ? Math.sin(now / 45) * .7 : 0;
+    if (skel.naturalWidth) {
+      g.save(); g.imageSmoothingEnabled = false; g.translate(fx + lunge * e.flip, fy); g.scale(e.flip, 1);
+      g.drawImage(skel, f * 25, 0, 25, 26, -pw / 2, -ph, pw, ph); g.restore();
+    }
+    const mark = e.state === 'chase' ? '!' : (e.state === 'lost' || e.sus > .05) ? '?' : '';
+    if (mark) {
+      const by = fy - ph - 2.2;
+      g.fillStyle = '#fff'; g.strokeStyle = '#15181f'; g.lineWidth = .3;
+      g.beginPath(); g.arc(fx, by, 2, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = mark === '!' ? '#d42e12' : '#15181f'; g.font = '800 3px Overpass, sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(mark, fx, by + .15);
+    }
+  }
+  function drawPlayer(now) {
+    const px = mz.x + HB / 2, py = mz.y + HB, ph = 7.2, pw = ph * 17 / 27;
+    const bob = mz.moving && !reduce ? Math.abs(Math.sin(now / 90)) * .5 : 0;
+    shadow(px, py);
+    if (!spr.naturalWidth) return;
+    g.save(); g.imageSmoothingEnabled = false;
+    if (mz.flash > 0) g.globalAlpha = Math.floor(now / 60) % 2 ? .35 : 1;
+    g.translate(px, py - bob); g.scale(mz.face, 1); g.drawImage(spr, -pw / 2, -ph, pw, ph); g.restore();
+  }
   function draw(now = performance.now()) {
     const W = cv.width; if (!W) return;
     const s = W / V;
     g.setTransform(s, 0, 0, s, -X0 * s, -Y0 * s);
     g.fillStyle = '#e4e4e4'; g.fillRect(X0, Y0, V, V);
     g.fillStyle = '#fff'; g.fillRect(5, 16, 89, 68); g.fillRect(45, Y0, 10, V);
+    for (const e of guards) drawCone(e);
     for (const [x, y, w, h, k] of R) { g.fillStyle = COL[k]; g.fillRect(x, y, w, h); }
     g.fillStyle = '#8b5a2b';
     if (!mz.key) { g.fillRect(DOOR.x, DOOR.y, DOOR.w, DOOR.h); g.fillStyle = '#f4b400'; g.fillRect(DOOR.x + 4.6, DOOR.y + .6, .8, .8); }
     else g.fillRect(DOOR.x, DOOR.y, .7, 7);
     if (!mz.key) drawKey(KEY.x, KEY.y + (reduce ? 0 : Math.sin(now / 300) * .4));
-    const px = mz.x + HB / 2, py = mz.y + HB, ph = 7.2, pw = ph * 17 / 27;
-    const bob = mz.moving && !reduce ? Math.abs(Math.sin(now / 90)) * .5 : 0;
-    g.fillStyle = 'rgba(0,0,0,.16)'; g.beginPath(); g.ellipse(px, py - .2, 2, .7, 0, 0, Math.PI * 2); g.fill();
-    if (spr.naturalWidth) {
-      g.save(); g.imageSmoothingEnabled = false; g.translate(px, py - bob); g.scale(mz.face, 1);
-      g.drawImage(spr, -pw / 2, -ph, pw, ph); g.restore();
-    }
+    const who = [...guards.map(e => [e.y, () => drawGuard(e, now)]), [mz.y, () => drawPlayer(now)]];
+    who.sort((a, b) => a[0] - b[0]).forEach(w => w[1]());
   }
+
+  /* ---- game flow ---- */
   function loop(now) {
     const dt = Math.min(.05, (now - (mz.last || now)) / 1000); mz.last = now;
-    if (mz.play) { step(dt); if (mz.play) $('#mztime').textContent = ((now - mz.t0) / 1000).toFixed(1) + ' s'; }
+    if (mz.play && !mz.paused) { step(dt, mz.el); if (mz.play) $('#mztime').textContent = mz.el.toFixed(1) + ' s'; }
     draw(now);
-    mz.raf = mz.seen ? requestAnimationFrame(loop) : 0;
+    mz.raf = mz.vis ? requestAnimationFrame(loop) : 0;
   }
   function start() {
-    Object.assign(mz, {x: START.x, y: START.y, key: false, play: true, won: false, t0: performance.now(), face: 1});
-    mz.keys.clear(); mzt.hidden = true; mzw.hidden = true;
-    $('#mzk').classList.remove('got'); $('#mzk span').textContent = 'No key yet';
+    Object.assign(mz, {x: START.x, y: START.y, key: false, play: true, over: false, paused: false, el: 0, face: 1, hp: MAXHP, hurt: 0, flash: 0});
+    mz.keys.clear(); resetGuards(); hearts();
+    mzt.hidden = mzw.hidden = mzp.hidden = true;
+    $('#mzk').classList.remove('got'); $('#mzk span').textContent = 'No key yet'; $('#mztime').textContent = '0.0 s';
     status('Find the key, then the door'); cv.focus({preventScroll: true});
   }
-  function win() {
-    mz.play = false; mz.won = true; mz.keys.clear();
-    const t = (performance.now() - mz.t0) / 1000; let best = 0;
-    try { best = +localStorage.getItem('c99best') || 0; if (!best || t < best) { best = t; localStorage.setItem('c99best', t.toFixed(1)); } } catch (e) { best = 0; }
-    $('#mztime').textContent = t.toFixed(1) + ' s';
-    $('#mzres').textContent = `You escaped in ${t.toFixed(1)} s` + (best ? ` · your best is ${best.toFixed(1)} s` : '');
-    mzw.hidden = false; status('Level complete!');
+  function end(won) {
+    mz.play = false; mz.over = true; mz.keys.clear();
+    const t = mz.el; $('#mztime').textContent = t.toFixed(1) + ' s';
+    if (won) {
+      let best = 0;
+      try { best = +localStorage.getItem('c99best') || 0; if (!best || t < best) { best = t; localStorage.setItem('c99best', t.toFixed(1)); } } catch (e) { best = 0; }
+      $('#mzwt').textContent = 'Level complete!';
+      $('#mzres').textContent = `You escaped in ${t.toFixed(1)} s` + (best ? ` · your best is ${best.toFixed(1)} s` : '');
+      $('#mzagain').textContent = 'Play again'; status('Level complete!');
+    } else {
+      $('#mzwt').textContent = 'You were caught!';
+      $('#mzres').textContent = 'Watch where the guards are looking and slip past while they face away.';
+      $('#mzagain').textContent = 'Try again'; status('Caught! Try again.');
+    }
+    mzw.hidden = false;
+  }
+  function pause() { if (!mz.play || mz.paused) return; mz.paused = true; mz.keys.clear(); mzp.hidden = false; status('Paused'); }
+  function resume() {
+    if (!mz.paused) return;
+    mz.paused = false; mzp.hidden = true; mz.last = 0;
+    status(mz.key ? 'Head for the door at the bottom.' : 'Find the key, then the door');
   }
   $('#mzgo').addEventListener('click', start);
   $('#mzagain').addEventListener('click', start);
+  mzp.addEventListener('click', () => cv.focus({preventScroll: true}));
   const KM = {arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down'};
   cv.addEventListener('keydown', e => {
     const d = KM[e.key.toLowerCase()];
     if (e.key === 'Enter' && !mz.play) { start(); return; }
     if (!d) return;
     e.preventDefault();
-    if (!mz.play && !mz.won) start();
+    if (!mz.play && !mz.over) start();
+    if (mz.paused) resume();
     if (mz.play) mz.keys.add(d);
   });
   cv.addEventListener('keyup', e => { const d = KM[e.key.toLowerCase()]; if (d) mz.keys.delete(d); });
-  cv.addEventListener('blur', () => mz.keys.clear());
+  cv.addEventListener('blur', () => { mz.keys.clear(); pause(); });
+  cv.addEventListener('focus', resume);
   const pad = $('#dpad');
   pad.addEventListener('pointerdown', e => {
     const b = e.target.closest('button'); if (!b) return;
     e.preventDefault();
-    if (!mz.play && !mz.won) start();
+    if (!mz.play && !mz.over) start();
+    if (mz.paused) { cv.focus({preventScroll: true}); resume(); }
     if (mz.play) { mz.keys.add(b.dataset.d); b.setPointerCapture(e.pointerId); }
   });
   const lift = e => { const b = e.target.closest('button'); if (b) mz.keys.delete(b.dataset.d); };
@@ -821,11 +1019,12 @@ ppRender();
   const mzro = new ResizeObserver(fit); mzro.observe(cv);
   const mzvis = new IntersectionObserver(es => {
     for (const e of es) {
-      mz.seen = e.isIntersecting;
-      if (mz.seen && !mz.raf) { mz.last = 0; mz.raf = requestAnimationFrame(loop); }
+      mz.vis = e.isIntersecting;
+      if (mz.vis && !mz.raf) { mz.last = 0; mz.raf = requestAnimationFrame(loop); }
     }
   }, {threshold: .05});
   mzvis.observe(cv);
+  resetGuards(); hearts();
 }
 
 /* ---------- contact ---------- */
