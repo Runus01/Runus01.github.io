@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aaron Rodrigues — Software Engineer</title>
+<meta name="description" content="Aaron Rodrigues is a software engineer in Singapore who builds full-stack web apps and backend services in Java, Python and TypeScript.">
+<meta property="og:title" content="Aaron Rodrigues — Software Engineer">
+<meta property="og:description" content="Full-stack web apps and backend services. NUS Computer Science, graduating December 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23fff' stroke='%2315181f' stroke-width='7'/%3E%3Cpath d='M4 32h56M32 4v56' stroke='%23d42e12' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%2315181f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, friendly, confident — a young engineer's route map, not a brochure
+   IDEA: a metro line map. Aaron is the interchange; study, work and projects are lines and stations
+   PICTURE: his night photo as the interchange roundel, ringed with lights like the Flyer behind him
+   COLOUR and TYPE: map paper and ink with metro line colours; Overpass (highway signage) throughout
+   LAYOUT: legend panel + map hero, scroll-drawn journey line, project platforms with live demos, physics skill pit, terminus */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f5f4ee,#0e1117);--card:light-dark(#fff,#161a22);--ink:light-dark(#15181f,#eceef3);
+  --mute:light-dark(#596070,#a2a9b6);--rule:light-dark(#dcd9cd,#2b313c);--soft:light-dark(#eceae1,#1c212b);
+  --red:light-dark(#d42e12,#ff6247);--green:light-dark(#009645,#2cc46f);--purple:light-dark(#9b1fb0,#cf6be0);
+  --orange:light-dark(#f39c12,#ffb84d);--blue:light-dark(#0a5fd6,#5b9cff);--capink:light-dark(#fff,#0e1117);
+  --night:light-dark(#15181f,#171c25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px);letter-spacing:-.01em}
+h3{font-size:clamp(22px,2.4vw,28px)}
+h4{font-size:15px;font-weight:800;margin:0 0 8px}
+p{margin:0 0 12px}
+ul{margin:0;padding-left:20px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.lede{color:var(--mute);font-size:17px;max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 20px 0;border:2px solid var(--ink);border-radius:999px;background:transparent;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:44px;padding:4px 16px 0;font-size:15px}
+.code{display:inline-flex;align-items:center;height:28px;padding:3px 12px 0;border-radius:999px;background:var(--c);color:var(--capink);font-weight:800;font-size:14px;white-space:nowrap}
+.code.o{color:#15181f}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1.5px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800}
+.brand svg{width:34px;height:34px;flex:none}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{display:block;padding:12px 12px 8px;text-decoration:none;font-weight:600;border-radius:999px;font-size:15px}
+.nav ul a.on{background:var(--ink);color:var(--bg)}
+.bar{position:absolute;left:0;bottom:-3px;height:4px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--green) 0 25%,var(--red) 0 50%,var(--purple) 0 75%,var(--orange) 0)}
+
+/* hero */
+.herowrap{overflow:clip;border-bottom:1.5px solid var(--rule)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(16px,3vw,48px);max-width:1340px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.legend{position:relative;z-index:2;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:clamp(22px,3vw,36px);box-shadow:8px 8px 0 var(--rule)}
+.kick{font-weight:600;color:var(--mute);margin-bottom:10px}
+.hero h1{font-size:clamp(40px,5.2vw,72px);letter-spacing:-.02em;line-height:.98;margin-bottom:18px}
+.intro{font-size:17px;max-width:46ch}
+.open{display:flex;align-items:center;gap:10px;font-weight:700;margin:18px 0 22px}
+.live{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 var(--green);animation:ping 2s infinite;flex:none}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:18px 0 0;margin:22px 0 0;border-top:1.5px solid var(--rule);font-size:14px;font-weight:600;color:var(--mute)}
+.key li{display:flex;align-items:center;gap:8px}
+.key i{width:26px;height:8px;border-radius:4px;background:var(--c)}
+.key i.d{background:repeating-linear-gradient(90deg,var(--orange) 0 7px,transparent 7px 11px)}
+.map{position:relative;z-index:1}
+.map svg{display:block;width:100%;height:auto;overflow:visible}
+.ln{fill:none;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:draw 1.8s cubic-bezier(.5,0,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.dash{fill:none;stroke:var(--orange);stroke-width:14;stroke-dasharray:16 12;stroke-linecap:butt;animation:fade 1s 1.6s both}
+@keyframes fade{from{opacity:0}}
+.st{cursor:pointer;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,1.2s)}
+.st circle{fill:var(--card);stroke:var(--ink);stroke-width:4;transition:r .2s}
+.st:hover circle,.st:focus-visible circle{r:15}
+.st text{fill:var(--ink)}
+.sn{font-weight:800;font-size:16px}.sd{font-size:13px;fill:var(--mute)!important}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+.st{transform-box:fill-box;transform-origin:center}
+.ring{transform-box:view-box;transform-origin:400px 330px;animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* journey */
+.line{list-style:none;margin:56px auto 0;padding:0;max-width:1100px}
+.stop{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);padding-bottom:28px;--p:0}
+.stop::before,.seg{content:"";position:absolute;left:calc(50% - 6px);top:0;bottom:0;width:12px;background:var(--rule)}
+.seg{background:var(--c);transform-origin:top;transform:scaleY(var(--p))}
+.stop.dsh .seg,.stop.dsh::before{background:repeating-linear-gradient(180deg,var(--c) 0 14px,transparent 14px 24px)}
+.stop.dsh::before{opacity:.25}
+.stop:last-child::before,.stop:last-child .seg{bottom:auto;height:40px}
+.dot{position:absolute;left:calc(50% - 15px);top:24px;width:30px;height:30px;border-radius:50%;background:var(--card);border:5px solid var(--ink);z-index:2;transition:transform .3s,background .3s}
+.stop.on .dot{background:var(--c);transform:scale(1.15)}
+.dot.x{width:52px;left:calc(50% - 26px);border-radius:15px}
+.stop .card{grid-column:1;background:var(--card);border:1.5px solid var(--rule);border-radius:18px;padding:22px 24px;margin-top:8px}
+.stop:nth-child(even) .card{grid-column:3}
+.card .role{color:var(--mute);font-weight:600;margin:6px 0 10px}
+.card h3{margin-top:12px}
+.card ul li{margin-bottom:6px}
+
+/* work */
+.work{display:grid;gap:clamp(56px,8vw,96px);margin-top:56px}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.proj:nth-child(even) .info{order:2}
+.info h3{font-size:clamp(30px,3.6vw,42px);margin:14px 0 12px}
+.info>p{font-size:17px}
+.info ul li{margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:18px 0}
+.tags li{padding:5px 12px 2px;border-radius:999px;border:1.5px solid var(--rule);font-size:14px;font-weight:600;margin:0}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.demo{background:var(--card);border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:8px 8px 0 var(--rule)}
+.dhead{display:flex;align-items:center;gap:10px;padding:12px 18px 10px;border-bottom:1.5px solid var(--rule);font-weight:800;font-size:14px}
+.dhead b{margin-left:auto;font-size:13px;color:var(--mute);font-weight:600}
+.pad{padding:20px}
+.demo img{display:block;width:100%;height:auto}
+label.l{display:block;font-weight:800;margin-bottom:8px}
+select,.inp{width:100%;min-height:46px;font-size:16px;padding:8px 14px 4px;border:2px solid var(--ink);border-radius:12px;background:var(--bg)}
+.olsum{font-weight:700;margin:14px 0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+@media (max-width:520px){.cols{grid-template-columns:1fr}}
+.rows{list-style:none;padding:0;margin:0}
+.rows li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0 7px;border-bottom:1px solid var(--rule)}
+.b{flex:none;font-style:normal;font-size:13px;font-weight:700;padding:3px 9px 1px;border-radius:999px;white-space:nowrap;background:var(--soft);color:var(--mute)}
+.b.lv{background:var(--green);color:var(--capink)}
+.shops{margin-top:16px;padding:14px;border-radius:12px;background:var(--soft)}
+.shops p{margin:0 0 4px;font-size:15px}
+.flip{animation:flip .4s ease both}
+@keyframes flip{from{opacity:0;transform:translateY(8px)}}
+
+/* campusrun */
+.wallets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wal{border:1.5px solid var(--rule);border-radius:14px;padding:14px}
+.wal span{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.wal .bal{font-size:40px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.wal .st2{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:3px 10px 1px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.wal.pend .st2{background:var(--orange);color:#15181f}
+.wal.bump .bal{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.12);color:var(--green)}}
+.pipe{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.4fr) 28px minmax(0,1fr);align-items:center;margin:18px 0}
+.svc{border:2px solid var(--ink);border-radius:12px;padding:10px 8px 6px;text-align:center;font-weight:800;font-size:14px;line-height:1.2;transition:opacity .3s}
+.svc small{display:block;font-weight:600;color:var(--mute);font-size:13px;margin-top:4px}
+.svc.off{opacity:.45;border-style:dashed}
+.arw{height:4px;background:var(--ink);position:relative}
+.arw::after{content:"";position:absolute;right:-2px;top:-5px;border:7px solid transparent;border-left:9px solid var(--ink);border-right:0}
+.q{border:2px dashed var(--orange);border-radius:12px;min-height:76px;padding:6px;display:flex;flex-direction:column;align-items:center}
+.q>span{font-size:13px;font-weight:800;color:var(--mute)}
+.msgs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:4px}
+.msg{font-size:13px;font-weight:800;padding:3px 8px 1px;border-radius:999px;background:var(--orange);color:#15181f;animation:min .35s ease both;white-space:nowrap}
+.msg.out{animation:mout .35s ease both}
+@keyframes min{from{opacity:0;transform:translateX(-24px)}}
+@keyframes mout{to{opacity:0;transform:translateX(24px)}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;min-height:44px;cursor:pointer;margin-left:auto}
+.sw input{width:22px;height:22px;accent-color:var(--green)}
+.log{list-style:none;padding:12px 14px;margin:14px 0 0;border-radius:12px;background:var(--soft);font-size:14px;min-height:96px;max-height:132px;overflow:auto}
+.log li{padding:2px 0}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* pawpatrol */
+.ppwin{background:#fff;color:#111;font-family:"Segoe UI",system-ui,sans-serif}
+.ppbar{display:flex;gap:16px;align-items:center;padding:8px 14px;border-bottom:2px solid #111;font-size:14px}
+.ppbar b{margin-left:auto;font-size:16px}
+.ppwin form{padding:14px 14px 6px}
+.ppwin .inp{background:#fff;color:#111;border-color:#111;font-family:ui-monospace,Consolas,monospace;font-size:16px}
+.ppout{margin:0 14px;padding:10px 12px;min-height:46px;background:#f2f2f2;border-radius:8px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ppout.err{background:#fde8e5;color:#8a1c0a}
+.pplists{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:12px;border-top:2px solid #111}
+.pplists>div{padding:12px 14px;min-height:170px}
+.pplists>div+div{border-left:2px solid #111}
+.pplists ol{margin:0;padding-left:22px;font-size:14px}
+.pplists li{margin-bottom:8px}
+.pplists li small{display:block;color:#555}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:14px 18px 0}
+.chip{min-height:44px;padding:4px 12px 0;border-radius:10px;border:1.5px solid var(--rule);background:var(--soft);font-family:ui-monospace,Consolas,monospace;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+
+/* case-99 maze */
+.c99{max-width:620px;width:100%;justify-self:center}
+.mz{position:relative;aspect-ratio:1;background:#e4e4e4}
+#mzc{display:block;width:100%;height:100%;outline:none;cursor:pointer}
+#mzc:focus-visible{box-shadow:inset 0 0 0 4px var(--blue)}
+.mzt,.mzw{position:absolute;inset:0;display:flex;flex-direction:column;background:#0d1230;color:#fff;text-align:center}
+.mzt img{display:block;width:100%;height:auto}
+.mzt div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
+.mzt b,.mzw b{font-size:clamp(20px,3vw,26px);font-weight:800}
+.mzt span,.mzw span{color:#c9cde0}
+.mzt .btn,.mzw .btn{background:#fff;color:#0d1230;border-color:#fff;margin-top:6px}
+.mzw{align-items:center;justify-content:center;gap:8px;padding:16px;background:rgba(13,18,48,.88)}
+.mzt[hidden],.mzw[hidden]{display:none}
+.mzbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 18px;border-top:1.5px solid var(--rule)}
+.mzk{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--mute)}
+.mzk svg{width:28px;height:28px;opacity:.3;transition:opacity .3s,transform .3s}
+.mzk.got{color:var(--ink)}.mzk.got svg{opacity:1;transform:rotate(-20deg) scale(1.15)}
+#mztime{font-weight:800;font-variant-numeric:tabular-nums;min-width:5ch}
+.mzhint{margin:0 0 0 auto;font-size:14px;color:var(--mute)}
+.dpad{display:none;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px;margin-left:auto}
+.dpad button{border:2px solid var(--ink);border-radius:12px;background:var(--card);font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.dpad button:active{background:var(--ink);color:var(--bg)}
+.dpad [data-d=up]{grid-column:2}.dpad [data-d=left]{grid-column:1;grid-row:2}.dpad [data-d=down]{grid-column:2;grid-row:2}.dpad [data-d=right]{grid-column:3;grid-row:2}
+@media (hover:none),(pointer:coarse){.dpad{display:grid}.mzhint{display:none}}
+.more{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--rule);border-radius:18px;padding:22px 24px}
+.more p{margin:6px 0 0;color:var(--mute)}
+
+/* skills */
+.dark{background:var(--night);color:#eef0f4}
+.dark .lede{color:#b6bcc8}
+.dark{--capink:#fff;--red:#e8452a;--green:#0fae56;--purple:#b23fca;--blue:#2f78ea;--orange:#f6a623}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 16px}
+.cat{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px 0;border-radius:999px;border:2px solid #3a414f;background:transparent;color:#eef0f4;font-weight:700;cursor:pointer}
+.cat i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.cat:hover{border-color:#eef0f4}
+.pit{position:relative;display:flex;flex-wrap:wrap;gap:10px;padding:20px;border:2px solid #3a414f;border-radius:24px;background:#0f1218 radial-gradient(circle at 1px 1px,#262c37 1px,transparent 1.5px) 0 0/22px 22px;user-select:none;-webkit-user-select:none}
+.pit.phys{display:block;height:clamp(400px,42vw,470px);overflow:hidden;padding:0;touch-action:pan-y}
+.cap{display:inline-flex;align-items:center;gap:8px;padding:9px 18px 6px;border-radius:999px;background:var(--c);color:var(--capink);font-weight:800;font-size:17px;white-space:nowrap;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.cap::before{content:"";width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.18)}
+.cap.o{color:#15181f}
+.pit.phys .cap{position:absolute;left:0;top:0;cursor:grab;touch-action:none;will-change:transform}
+.pit.phys .cap.held{cursor:grabbing;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.45)}
+.pctl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.dark .btn{border-color:#eef0f4;color:#eef0f4}
+.pctl p{margin:0 0 0 auto;font-size:14px;color:#b6bcc8}
+
+/* contact */
+.end{text-align:center}
+.end h2{margin:24px auto 16px;max-width:16ch}
+.end .lede{margin:0 auto 26px}
+.term{display:block;margin:0 auto;width:120px;height:120px}
+.end .cta{justify-content:center}
+.mail{font-weight:700;margin-top:18px;overflow-wrap:anywhere}
+footer{padding:28px max(5vw,16px);border-top:1.5px solid var(--rule);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mute)}
+
+/* reveal */
+@media (prefers-reduced-motion:no-preference){
+  html.js .rv{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--dl,0ms)}
+  html.js .rv.l{transform:translateX(-56px)}html.js .rv.r{transform:translateX(56px)}html.js .rv.s{transform:scale(.92)}
+  html.js .rv.in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .proj{grid-template-columns:1fr}.proj:nth-child(even) .info{order:0}
+}
+@media (max-width:720px){
+  .stop{grid-template-columns:44px minmax(0,1fr)}
+  .stop::before,.seg{left:16px}.dot{left:7px}.dot.x{left:4px;width:36px}
+  .stop .card,.stop:nth-child(even) .card{grid-column:2}
+  html.js .rv.l,html.js .rv.r{transform:translateY(36px)}
+  .brand span{display:none}
+  .nav ul a{padding:12px 9px 8px}
+}
+@media (max-width:600px){
+  .sn,.sd{display:none}
+  .pipe{grid-template-columns:1fr;gap:6px}
+  .arw{width:4px;height:18px;justify-self:center}
+  .arw::after{right:-5px;top:auto;bottom:-6px;border:7px solid transparent;border-top:9px solid var(--ink);border-bottom:0}
+  .pplists{grid-template-columns:1fr}.pplists>div+div{border-left:0;border-top:2px solid #111}
+  .pplists>div{min-height:0}
+  .cap{font-size:14px;padding:7px 13px 5px}.cap::before{width:8px;height:8px}
+  .pit.phys{height:540px}
+  .pctl p{margin:0}
+  .sw{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Aaron Rodrigues, back to top">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M2 32h60M32 2v60" stroke="var(--red)" stroke-width="7"/><circle cx="32" cy="32" r="22" fill="var(--card)" stroke="var(--ink)" stroke-width="6"/><text x="32" y="40" text-anchor="middle" font-size="21" font-weight="800" fill="var(--ink)" font-family="Overpass,sans-serif">AR</text></svg>
+    <span>Aaron Rodrigues</span>
+  </a>
+  <nav aria-label="Sections"><ul>
+    <li><a href="#journey">Journey</a></li><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <div class="bar" id="bar"></div>
+</header>
+
+<main>
+<div class="herowrap" id="top">
+<section class="hero">
+  <div class="legend rv l">
+    <p class="kick">Software engineer in Singapore</p>
+    <h1>Aaron Rodrigues</h1>
+    <p class="intro">I build full-stack web apps and the backend services behind them, mostly in Java, Python and TypeScript. Computer Science at NUS, graduating December 2026.</p>
+    <p class="open"><span class="live" aria-hidden="true"></span>Open to full-stack roles from February 2027</p>
+    <div class="cta"><a class="btn pri" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+    <ul class="key" aria-label="Map key">
+      <li><i style="--c:var(--green)"></i>Study</li><li><i style="--c:var(--red)"></i>Work</li><li><i style="--c:var(--purple)"></i>Projects</li><li><i class="d"></i>Next</li>
+    </ul>
+  </div>
+  <div class="map" id="map">
+    <svg viewBox="0 0 760 640" role="img" aria-labelledby="mapt">
+      <title id="mapt">A metro-style map of Aaron's path: study, work and project lines meet at his photo</title>
+      <defs><clipPath id="ph"><circle cx="400" cy="330" r="130"/></clipPath></defs>
+      <path class="ln" pathLength="1" style="--d:.1s;stroke:var(--green)" d="M-900 330H600"/>
+      <path class="dash" d="M600 330H1300"/>
+      <path class="ln" pathLength="1" style="--d:.35s;stroke:var(--red)" d="M250 -80V40L400 190V470L520 590V800"/>
+      <path class="ln" pathLength="1" style="--d:.6s;stroke:var(--purple)" d="M-900 560H200L600 160H1300"/>
+      <g class="ring" id="ring"></g>
+      <circle cx="400" cy="330" r="150" fill="var(--card)" stroke="var(--ink)" stroke-width="6"/>
+      <image href="assets/aaron.jpg" x="270" y="200" width="260" height="260" clip-path="url(#ph)" preserveAspectRatio="xMidYMid slice"/>
+      <circle cx="400" cy="330" r="130" fill="none" stroke="var(--ink)" stroke-width="3"/>
+      <a class="st" href="#j-nus" style="--d:1.1s"><circle cx="150" cy="330" r="11"/><text class="sn" x="150" y="294" text-anchor="middle">NUS Computing</text><text class="sd" x="150" y="312" text-anchor="middle">Aug 2023</text></a>
+      <a class="st" href="#p-case99" style="--d:1.2s"><circle cx="50" cy="560" r="11"/><text class="sn" x="50" y="596" text-anchor="middle">Case-99</text><text class="sd" x="50" y="614" text-anchor="middle">2024</text></a>
+      <a class="st" href="#p-pawpatrol" style="--d:1.3s"><circle cx="170" cy="560" r="11"/><text class="sn" x="170" y="596" text-anchor="middle">PawPatrol</text><text class="sd" x="170" y="614" text-anchor="middle">2024</text></a>
+      <a class="st" href="#j-synapxe" style="--d:1.4s"><circle cx="250" cy="40" r="11"/><text class="sn" x="232" y="38" text-anchor="end">Synapxe</text><text class="sd" x="232" y="56" text-anchor="end">Jun 2025</text></a>
+      <a class="st" href="#j-cpf" style="--d:1.5s"><circle cx="520" cy="590" r="11"/><text class="sn" x="540" y="588" text-anchor="start">CPF Board</text><text class="sd" x="540" y="606" text-anchor="start">Aug 2026</text></a>
+      <a class="st" href="#p-campusrun" style="--d:1.6s"><circle cx="620" cy="160" r="11"/><text class="sn" x="620" y="124" text-anchor="middle">CampusRun</text><text class="sd" x="620" y="142" text-anchor="middle">Aug 2026</text></a>
+      <a class="st" href="#p-oshiloot" style="--d:1.7s"><circle cx="722" cy="160" r="11"/><text class="sn" x="722" y="124" text-anchor="middle">OshiLoot</text><text class="sd" x="722" y="142" text-anchor="middle">Nov 2026</text></a>
+      <a class="st" href="#j-grad" style="--d:1.8s"><circle cx="600" cy="330" r="11"/><text class="sn" x="600" y="368" text-anchor="middle">Graduate</text><text class="sd" x="600" y="386" text-anchor="middle">Dec 2026</text></a>
+      <a class="st" href="#contact" style="--d:1.9s"><circle cx="712" cy="330" r="11"/><text class="sn" x="712" y="294" text-anchor="middle">Next stop</text><text class="sd" x="712" y="312" text-anchor="middle">Feb 2027</text></a>
+    </svg>
+  </div>
+</section>
+</div>
+
+<section class="band" id="journey"><div class="wrap">
+  <h2 class="rv">The journey so far</h2>
+  <p class="lede rv" style="--dl:100ms">Study, work and community, in the order they happened. Scroll and the line fills in.</p>
+  <ol class="line">
+    <li class="stop" id="j-nus" style="--c:var(--green)"><span class="seg"></span><span class="dot"></span>
+      <div class="card rv l"><span class="code" style="--c:var(--green)">Aug 2023</span><h3>National University of Singapore</h3><p class="role">Bachelor of Computing in Computer Science</p>
+      <ul><li>GPA 3.8 / 5.0 (Honours, Merit)</li><li>Coursework: Software Engineering, Design and Analysis of Algorithms, Database Systems, Operating Systems, AI and Machine Learning</li></ul></div></li>
+    <li class="stop" style="--c:var(--blue)"><span class="seg"></span><span class="dot"></span>
+      <div class="card rv r"><span class="code" style="--c:var(--blue)">Aug 2023 – Apr 2024</span><h3>Social Innovation Committee</h3><p class="role">Member</p>
+      <ul><li>Helped build a digital journaling website for 60 children at two child care centres, CampusImpact and TOUCH.</li></ul></div></li>
+    <li class="stop" style="--c:var(--blue)"><span class="seg"></span><span class="dot"></span>
+      <div class="card rv l"><span class="code" style="--c:var(--blue)">Feb – Jun 2024</span><h3>JSS Freshman Orientation Camp</h3><p class="role">ExCo member, logistics</p>
+      <ul><li>Led a team of 3 to get logistics and sponsored items delivered and set up on time across locations, for a camp of 55.</li></ul></div></li>
+    <li class="stop" id="j-synapxe" style="--c:var(--red)"><span class="seg"></span><span class="dot"></span>
+      <div class="card rv r"><span class="code" style="--c:var(--red)">Jun 2025 – Feb 2026</span><h3>Synapxe</h3><p class="role">Data Science &amp; AI Intern · Singapore's national HealthTech agency</p>
+      <ul><li>Wrote rule-based billing checks in Python (Pandas) so polyclinics can automatically confirm that bills and government subsidies are correct.</li><li>Ran the 8-month project end to end: requirements, planning, development, pilot testing and deployment.</li><li>The pilot succeeded and is slated for rollout across all 7 National University Polyclinics, cutting manual bill checking time.</li></ul></div></li>
+    <li class="stop" id="j-cpf" style="--c:var(--red)"><span class="seg"></span><span class="dot"></span>
+      <div class="card rv l"><span class="code" style="--c:var(--red)">Aug – Dec 2026</span><h3>CPF Board</h3><p class="role">Java Developer Intern · HCA Department</p>
+      <ul><li>Built the front end and back end of the top-up history page for the Matched MediSave Scheme on CPF's Beacon portal, ahead of nationwide deployment.</li><li>Wrote JCL batch jobs that move data over FTP into new tables for processing and testing.</li><li>Built automated test scripts and helped improve the team's test framework, raising coverage.</li><li>Worked in an Agile team: sprint planning, stand-ups, code reviews and retros.</li></ul></div></li>
+    <li class="stop" id="j-grad" style="--c:var(--green)"><span class="seg"></span><span class="dot x" style="background:linear-gradient(90deg,var(--green) 50%,var(--orange) 50%)"></span>
+      <div class="card rv r"><span class="code" style="--c:var(--green)">Dec 2026</span><h3>Graduating from NUS</h3><p class="role">Bachelor of Computing (Honours) in Computer Science</p></div></li>
+    <li class="stop dsh" style="--c:var(--orange)"><span class="seg"></span><span class="dot"></span>
+      <div class="card rv l"><span class="code o" style="--c:var(--orange)">Feb 2027</span><h3>Next stop: a full-stack team</h3><p class="role">Looking for my first full-time role as a full-stack software engineer.</p><a class="btn sm" href="#contact">Let's talk</a></div></li>
+  </ol>
+</div></section>
+
+<section class="band" id="work" style="background:var(--soft)"><div class="wrap">
+  <h2 class="rv">Selected work</h2>
+  <p class="lede rv" style="--dl:100ms">Each project has a small working demo you can play with right here.</p>
+  <div class="work">
+
+    <article class="proj" id="p-oshiloot">
+      <div class="info rv l"><span class="code" style="--c:var(--purple)">Nov – Dec 2026</span><h3>OshiLoot</h3>
+        <p>A web app that reads your MyAnimeList, lines up your anime by the scores you gave them, and shows where to buy official and second-hand merch that ships to your country.</p>
+        <ul><li>Python FastAPI backend built as a modular monolith: five modules that never import each other, checked by import-linter on every pull request.</li><li>React and TypeScript frontend on AWS (CloudFront, S3, Lambda, DynamoDB), all set up with AWS CDK.</li><li>Deploys from GitHub Actions using OIDC, so no AWS keys are stored in GitHub.</li></ul>
+        <ul class="tags"><li>TypeScript</li><li>React</li><li>Python</li><li>FastAPI</li><li>AWS CDK</li><li>GitHub Actions</li></ul>
+        <p class="links"><a class="btn pri sm" href="https://oshiloot.com" target="_blank" rel="noopener">Visit oshiloot.com ↗</a><a class="btn sm" href="https://github.com/Runus01/OshiLoot" target="_blank" rel="noopener">Code ↗</a></p></div>
+      <div class="demo rv r">
+        <img src="assets/oshiloot.jpg" alt="OshiLoot: find treasures for your oshi" width="900" height="473" loading="lazy">
+        <div class="pad">
+          <label class="l" for="olc">Where should merch ship to?</label>
+          <select id="olc"></select>
+          <p class="olsum" id="olsum" aria-live="polite"></p>
+          <div class="cols" id="olres"></div>
+          <p class="note">Store rules come straight from OshiLoot's own catalogue. The full app also loads your list and live prices.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj" id="p-campusrun">
+      <div class="info rv r"><span class="code" style="--c:var(--purple)">Aug – Nov 2026</span><h3>CampusRun</h3>
+        <p>A peer-to-peer errand platform for NUS students that runs on a closed credit system, built by a team of 3 as microservices, each with its own database.</p>
+        <ul><li>Built the Supplier and Credit services in FastAPI, SQLAlchemy and PostgreSQL.</li><li>Balance changes travel through RabbitMQ asynchronously, so a wallet shows “pending” until the Credit service applies them.</li><li>The whole system runs in containers with Docker Compose.</li></ul>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>RabbitMQ</li><li>Docker</li></ul>
+        <p class="links"><a class="btn sm" href="https://github.com/Runus01/CampusRun" target="_blank" rel="noopener">Code ↗</a></p></div>
+      <div class="demo rv l">
+        <div class="dhead">Credit flow<b>Try pausing the Credit service</b></div>
+        <div class="pad">
+          <div class="wallets">
+            <div class="wal" id="wm"><span>Mei · requester</span><div class="bal">40</div><em class="st2">Up to date</em></div>
+            <div class="wal" id="wj"><span>Jun · runner</span><div class="bal">12</div><em class="st2">Up to date</em></div>
+          </div>
+          <div class="pipe" aria-hidden="true">
+            <div class="svc">Order service<small>order-db</small></div><div class="arw"></div>
+            <div class="q"><span>RabbitMQ queue</span><div class="msgs" id="crq"></div></div><div class="arw"></div>
+            <div class="svc" id="crs">Credit service<small>credit-db</small></div>
+          </div>
+          <div class="ctl">
+            <button class="btn pri sm" id="crPost" type="button">Post errand · Mei pays 5</button>
+            <button class="btn sm" id="crDone" type="button" disabled>Deliver · Jun earns 5</button>
+            <label class="sw"><input type="checkbox" id="crRun" checked>Credit service on</label>
+          </div>
+          <ol class="log" id="crlog" aria-live="polite"><li>Each balance change waits in the queue until the Credit service applies it.</li></ol>
+          <p class="note">A simplified model of CampusRun's credit flow, with sample users.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj" id="p-pawpatrol">
+      <div class="info rv l"><span class="code" style="--c:var(--purple)">Aug – Dec 2024</span><h3>PawPatrol</h3>
+        <p>A Java app for veterinary clinics to keep track of pet owners and their pets. You type commands; a JavaFX window shows the records. Built by a team of 5 for NUS's software engineering module.</p>
+        <ul><li>Owner and pet records with search, linking and sorting.</li><li>Built on the AddressBook-Level3 architecture, with unit tests and CI on GitHub Actions.</li></ul>
+        <ul class="tags"><li>Java</li><li>JavaFX</li><li>Gradle</li><li>JUnit</li></ul>
+        <p class="links"><a class="btn sm" href="https://github.com/Runus01/PawPatrol" target="_blank" rel="noopener">Code ↗</a></p></div>
+      <div class="demo rv r">
+        <div class="ppwin">
+          <div class="ppbar"><span>File</span><span>Help</span><b>PawPatrol</b></div>
+          <form id="ppf" autocomplete="off"><input class="inp" id="ppi" spellcheck="false" placeholder="Type a command, e.g. list pets" aria-label="PawPatrol command"></form>
+          <p class="ppout" id="ppo" role="status">Welcome! Type help to see the commands.</p>
+          <div class="pplists"><div><h4>Owners</h4><ol id="ppO"></ol></div><div><h4>Pets</h4><ol id="ppP"></ol></div></div>
+        </div>
+        <div class="chips" id="ppc"></div>
+        <p class="note pad" style="padding-top:8px">A browser re-creation of PawPatrol's command box, using its real command formats. Sample records.</p>
+      </div>
+    </article>
+
+    <article class="proj" id="p-case99">
+      <div class="info rv r"><span class="code" style="--c:var(--purple)">May – Jul 2024</span><h3>Case-99</h3>
+        <p>A 2D top-down action-adventure game with a linear storyline, built in Unity with a partner. I worked across game development, UI/UX design, animation, test-driven development and a modular architecture.</p>
+        <ul><li>Player movement, health, an inventory and level-to-level progression, written in C#.</li><li>Levels are gated by items: in Level 2 the door only opens once the key is in your inventory.</li></ul>
+        <ul class="tags"><li>Unity</li><li>C#</li><li>UI/UX</li><li>Animation</li><li>TDD</li></ul>
+        <p class="links"><a class="btn sm" href="https://github.com/Runus01/Case-99" target="_blank" rel="noopener">Code ↗</a></p></div>
+      <div class="demo c99 rv l">
+        <div class="dhead">Level 2: the maze<b id="mzs" aria-live="polite">Find the key, then the door</b></div>
+        <div class="mz">
+          <canvas id="mzc" tabindex="0" aria-label="Case-99 Level 2 maze. Use the arrow keys or WASD to move Avery."></canvas>
+          <div class="mzt" id="mzt"><img src="assets/case99.jpg" alt="Case-99 main menu: a night street of houses under a starry sky" width="912" height="491" loading="lazy">
+            <div><b>Case-99 · Level 2</b><span>Find the key, then make it to the door.</span><button class="btn pri" type="button" id="mzgo">Play Level 2</button></div></div>
+          <div class="mzw" id="mzw" hidden><b>Level complete!</b><span id="mzres"></span><button class="btn pri sm" type="button" id="mzagain">Play again</button></div>
+        </div>
+        <div class="mzbar">
+          <span class="mzk" id="mzk"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="16" r="7" fill="#f4b400" stroke="#6b4a00" stroke-width="2"/><circle cx="10" cy="16" r="2.6" fill="#fff"/><path d="M16 14h13v4h-3v4h-3v-4h-2v3h-3v-3h-2z" fill="#f4b400" stroke="#6b4a00" stroke-width="1.5"/></svg><span>No key yet</span></span>
+          <span id="mztime">0.0 s</span>
+          <p class="mzhint">Arrow keys or WASD</p>
+          <div class="dpad" id="dpad" aria-label="Move Avery">
+            <button type="button" data-d="up" aria-label="Up">▲</button><button type="button" data-d="left" aria-label="Left">◀</button><button type="button" data-d="down" aria-label="Down">▼</button><button type="button" data-d="right" aria-label="Right">▶</button>
+          </div>
+        </div>
+        <p class="note pad" style="padding-top:4px">A browser re-creation of Level 2, using the maze and Avery sprite from the game's own files.</p>
+      </div>
+    </article>
+
+    <div class="more rv"><div><h3>More on GitHub</h3><p>Coursework, experiments and everything in between.</p></div><a class="btn sm" href="https://github.com/Runus01" target="_blank" rel="noopener">github.com/Runus01 ↗</a></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="skills"><div class="wrap">
+  <h2 class="rv">Skills</h2>
+  <p class="lede rv" style="--dl:100ms">Grab a capsule and throw it, or sweep your cursor through the pile.</p>
+  <div class="cats rv" style="--dl:150ms" id="cats">
+    <button class="cat" type="button" data-k="lang" style="--c:var(--red)"><i></i>Languages</button>
+    <button class="cat" type="button" data-k="fw" style="--c:var(--green)"><i></i>Frameworks</button>
+    <button class="cat" type="button" data-k="data" style="--c:var(--purple)"><i></i>Data &amp; messaging</button>
+    <button class="cat" type="button" data-k="ops" style="--c:var(--blue)"><i></i>Cloud &amp; tools</button>
+    <button class="cat" type="button" data-k="way" style="--c:var(--orange)"><i></i>Ways of working</button>
+  </div>
+  <div class="pit rv s" id="pit" aria-label="Skills"></div>
+  <div class="pctl"><button class="btn sm" type="button" id="shake">Shake it</button><button class="btn sm" type="button" id="tidy">Drop again</button><p id="pithint">Tap a colour above to make that group jump.</p></div>
+</div></section>
+
+<section class="band end" id="contact"><div class="wrap">
+  <svg class="term rv s" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 0V70" stroke="var(--orange)" stroke-width="14" stroke-dasharray="14 10"/><path d="M30 76H90" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/><circle cx="60" cy="60" r="14" fill="var(--card)" stroke="var(--ink)" stroke-width="5"/></svg>
+  <h2 class="rv">Next stop: your team</h2>
+  <p class="lede rv" style="--dl:100ms">I graduate from NUS in December 2026 and I'm looking for full-stack software engineering roles from February 2027. Email is the quickest way to reach me.</p>
+  <div class="cta rv" style="--dl:200ms">
+    <a class="btn pri" href="mailto:aaron.rodrigues@u.nus.edu">Email me</a>
+    <button class="btn" type="button" id="copy">Copy email</button>
+    <a class="btn" href="https://www.linkedin.com/in/aaron-rodrigues01/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn" href="https://github.com/Runus01" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+  <p class="mail" id="mail">aaron.rodrigues@u.nus.edu</p>
+</div></section>
+</main>
+<footer><span>© 2026 Aaron Rodrigues</span><span>Singapore</span></footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ring of lights around the photo, like the Flyer behind it */
+const ring = $('#ring');
+let dots = '';
+for (let i = 0; i < 44; i++) {
+  const a = i / 44 * Math.PI * 2, x = 400 + Math.cos(a) * 163, y = 330 + Math.sin(a) * 163;
+  dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 2 ? 3 : 4.5}" fill="${i % 2 ? 'var(--blue)' : 'var(--purple)'}"/>`;
+}
+ring.innerHTML = dots;
+
+/* reveal on scroll */
+const revealer = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); }
+}, {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el => revealer.observe(el));
+
+/* active nav link */
+const links = [...document.querySelectorAll('.nav ul a')];
+const spy = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}, {rootMargin: '-45% 0px -50% 0px'});
+['journey','work','skills','contact'].forEach(id => spy.observe(document.getElementById(id)));
+
+/* scroll: progress bar, journey line, light parallax */
+const bar = $('#bar'), stops = [...document.querySelectorAll('.stop')], map = $('#map');
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  const vh = innerHeight, de = document.documentElement;
+  bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, de.scrollHeight - vh))})`;
+  for (const s of stops) {
+    const r = s.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (vh * .62 - r.top) / r.height));
+    s.style.setProperty('--p', p.toFixed(3));
+    s.classList.toggle('on', p > 0);
+  }
+  if (!reduce && scrollY < vh * 1.2) map.style.transform = `translateY(${scrollY * .08}px)`;
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+addEventListener('resize', onScroll);
+onScroll();
+
+/* ---------- OshiLoot demo: real store rules from stores.yaml ---------- */
+const countries = [['SG','Singapore'],['MY','Malaysia'],['PH','Philippines'],['ID','Indonesia'],['TH','Thailand'],['HK','Hong Kong'],['TW','Taiwan'],['JP','Japan'],['KR','South Korea'],['IN','India'],['AU','Australia'],['NZ','New Zealand'],['US','United States'],['CA','Canada'],['GB','United Kingdom'],['DE','Germany'],['FR','France']];
+const stores = [
+  {n:'eBay', k:'s', live:true},
+  {n:'CDJapan', k:'o'}, {n:'AmiAmi', k:'o'}, {n:'HobbyLink Japan', k:'o'},
+  {n:'Mercari', k:'s', m:['JP']},
+  {n:'Mercari Japan via Buyee', k:'s', ex:['JP']},
+  {n:'Carousell', k:'s', m:['SG','MY','HK','PH','TW','ID']},
+  {n:'Otaku House online', k:'o', live:true, m:['SG']},
+  {n:'Hakken!', k:'o', m:['SG']}
+];
+const shopsSG = [['La Tendo','Suntec City'],['Otaku House','Suntec City, Jewel Changi Airport'],['Books Kinokuniya','Ngee Ann City, Bugis Junction, Raffles City']];
+const avail = (s, c) => s.m ? s.m.includes(c) : !(s.ex || []).includes(c);
+const olc = $('#olc');
+olc.innerHTML = countries.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
+function renderOL() {
+  const c = olc.value, name = countries.find(x => x[0] === c)[1];
+  const list = stores.filter(s => avail(s, c));
+  const row = s => `<li><span>${esc(s.n)}</span><em class="b${s.live ? ' lv' : ''}">${s.live ? 'Live listings' : 'Search link'}</em></li>`;
+  $('#olsum').textContent = `${list.length} online stores for ${name}`;
+  let html = `<div class="flip"><h4>Official stores</h4><ul class="rows">${list.filter(s => s.k === 'o').map(row).join('')}</ul></div>` +
+             `<div class="flip"><h4>Second-hand</h4><ul class="rows">${list.filter(s => s.k === 's').map(row).join('')}</ul></div>`;
+  if (c === 'SG') html += `<div class="shops flip" style="grid-column:1/-1"><h4>Shops to visit in person</h4>${shopsSG.map(([n, o]) => `<p><b>${n}</b> · ${o}</p>`).join('')}</div>`;
+  $('#olres').innerHTML = html;
+}
+olc.addEventListener('change', renderOL);
+renderOL();
+
+/* ---------- CampusRun demo: async credit messages ---------- */
+const cr = {bal: {m: 40, j: 12}, pend: {m: 0, j: 0}, q: [], open: 0, busy: false, on: true};
+const names = {m: 'Mei', j: 'Jun'};
+const crq = $('#crq'), crlog = $('#crlog'), post = $('#crPost'), done = $('#crDone');
+function crLog(t) { const li = document.createElement('li'); li.textContent = t; crlog.prepend(li); while (crlog.children.length > 8) crlog.lastChild.remove(); }
+function crWallets() {
+  for (const w of ['m','j']) {
+    const el = $('#w' + w), p = cr.pend[w];
+    el.querySelector('.bal').textContent = cr.bal[w];
+    el.classList.toggle('pend', p !== 0);
+    el.querySelector('.st2').textContent = p ? `Pending ${p > 0 ? '+' : '−'}${Math.abs(p)}` : 'Up to date';
+  }
+  post.disabled = cr.bal.m + cr.pend.m < 5;
+  post.textContent = post.disabled ? 'Mei is out of credits' : 'Post errand · Mei pays 5';
+  done.disabled = cr.open === 0;
+}
+function crSend(w, amt) {
+  const msg = {w, amt, el: document.createElement('span')};
+  msg.el.className = 'msg';
+  msg.el.textContent = `${names[w]} ${amt > 0 ? '+' : '−'}${Math.abs(amt)}`;
+  crq.append(msg.el);
+  cr.q.push(msg); cr.pend[w] += amt;
+  crLog(`Published: ${names[w]} ${amt > 0 ? '+' : '−'}${Math.abs(amt)} credits`);
+  crWallets(); crPump();
+}
+function crPump() {
+  if (cr.busy || !cr.on || !cr.q.length) return;
+  cr.busy = true;
+  setTimeout(() => {
+    if (!cr.on) { cr.busy = false; return; }
+    const msg = cr.q.shift();
+    msg.el.classList.add('out');
+    setTimeout(() => msg.el.remove(), 350);
+    cr.bal[msg.w] += msg.amt; cr.pend[msg.w] -= msg.amt;
+    const el = $('#w' + msg.w); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+    crLog(`Credit service applied ${names[msg.w]} ${msg.amt > 0 ? '+' : '−'}${Math.abs(msg.amt)} → ${cr.bal[msg.w]}`);
+    cr.busy = false; crWallets(); crPump();
+  }, reduce ? 300 : 1100);
+}
+post.addEventListener('click', () => { if (cr.bal.m + cr.pend.m < 5) return; cr.open++; crSend('m', -5); });
+done.addEventListener('click', () => { if (!cr.open) return; cr.open--; crSend('j', 5); });
+$('#crRun').addEventListener('change', e => {
+  cr.on = e.target.checked;
+  $('#crs').classList.toggle('off', !cr.on);
+  crLog(cr.on ? 'Credit service back on: working through the queue' : 'Credit service paused: messages wait safely in the queue');
+  crPump();
+});
+crWallets();
+
+/* ---------- PawPatrol demo: real command formats ---------- */
+const pp = {
+  owners: [{n:'Bobby Tan', p:'96667899', e:'bobby@gmail.com', a:'3 Lentil Gardens'}, {n:'Siti Rahman', p:'91234567', e:'siti@example.com', a:'12 Clementi Ave 3'}],
+  pets: [{n:'Tom', s:'Cat', b:'Domestic shorthair', a:'7', x:'Male'}, {n:'Snoopy', s:'Dog', b:'Labrador', a:'4', x:'Male'}],
+  fo: null, fp: null, hist: [], hi: 0
+};
+const ppo = $('#ppo'), ppi = $('#ppi');
+const shownO = () => pp.fo ?? pp.owners, shownP = () => pp.fp ?? pp.pets;
+function ppRender() {
+  const O = shownO(), P = shownP();
+  $('#ppO').innerHTML = O.length ? O.map(o => `<li><b>${esc(o.n)}</b><small>${esc(o.p)} · ${esc(o.a)}</small><small>${esc(o.e)}</small></li>`).join('') : '<li style="list-style:none;margin-left:-22px;color:#666">No owners</li>';
+  $('#ppP').innerHTML = P.length ? P.map(p => `<li><b>${esc(p.n)}</b><small>${esc(p.s)} · ${esc(p.b)} · ${esc(p.a)} · ${esc(p.x)}</small></li>`).join('') : '<li style="list-style:none;margin-left:-22px;color:#666">No pets</li>';
+}
+function args(str, keys) {
+  const out = {};
+  for (const tok of (' ' + str).split(/\s+(?=(?:sex|n|p|e|a|s|b)\/)/)) {
+    const m = tok.match(/^(sex|n|p|e|a|s|b)\/(.*)$/s);
+    if (m && keys.includes(m[1])) out[m[1]] = m[2].trim();
+  }
+  return out;
+}
+const usage = {
+  owner: 'Invalid command format!\nowner: Adds an owner. Parameters: n/NAME p/PHONE e/EMAIL a/ADDRESS\nExample: owner n/Mei Ling p/98765432 e/mei@mail.com a/5 Kent Ridge Rd',
+  pet: 'Invalid command format!\npet: Adds a pet. Parameters: n/NAME s/SPECIES b/BREED a/AGE sex/SEX\nExample: pet n/Mochi s/Rabbit b/Holland Lop a/2 sex/Female',
+  find: 'Invalid command format!\nTo find owners: find owner KEYWORD [MORE_KEYWORDS]...\nTo find pets: find pet KEYWORD [MORE_KEYWORDS]...',
+  del: 'Invalid command format!\ndelete: Deletes the owner (o) or pet (p) at that index in the shown list.\nExample: delete o1, delete p2'
+};
+function run(line) {
+  const t = line.trim(); if (!t) return ['Type help to see the commands.'];
+  const [w, ...rest] = t.split(/\s+/); const cmd = w.toLowerCase(); const tail = t.slice(w.length).trim();
+  switch (cmd) {
+    case 'help': return ['Commands: owner, pet, find owner, find pet, list, list pets, delete o1 / p1, clear'];
+    case 'owner': {
+      const a = args(tail, ['n','p','e','a']);
+      if (!a.n || !a.p || !a.e || !a.a) return [usage.owner, 1];
+      if (!/^\d{3,}$/.test(a.p)) return ['Phone numbers should only contain numbers, and it should be at least 3 digits long', 1];
+      if (pp.owners.some(o => o.n.toLowerCase() === a.n.toLowerCase())) return ['This owner already exists in the address book', 1];
+      const o = {n: a.n, p: a.p, e: a.e, a: a.a}; pp.owners.push(o); pp.fo = null;
+      return [`New owner added: ${o.n}; Phone: ${o.p}; Email: ${o.e}; Address: ${o.a}`];
+    }
+    case 'pet': {
+      const a = args(tail, ['n','s','b','a','sex']);
+      if (!a.n || !a.s || !a.b || !a.a || !a.sex) return [usage.pet, 1];
+      if (pp.pets.some(p => p.n.toLowerCase() === a.n.toLowerCase() && p.s.toLowerCase() === a.s.toLowerCase())) return ['This pet already exists in the address book', 1];
+      const p = {n: a.n, s: a.s, b: a.b, a: a.a, x: a.sex}; pp.pets.push(p); pp.fp = null;
+      return [`New pet added: ${p.n}; Species: ${p.s}; Breed: ${p.b}; Age: ${p.a}; Sex: ${p.x}`];
+    }
+    case 'find': {
+      const kind = (rest[0] || '').toLowerCase(), kws = rest.slice(1).map(k => k.toLowerCase());
+      if (!['owner','pet'].includes(kind) || !kws.length) return [usage.find, 1];
+      const hit = r => Object.values(r).some(v => kws.some(k => String(v).toLowerCase().includes(k)));
+      if (kind === 'owner') { pp.fo = pp.owners.filter(hit); return [`${pp.fo.length} owners listed!`]; }
+      pp.fp = pp.pets.filter(hit); return [`${pp.fp.length} pets listed!`];
+    }
+    case 'list':
+      if ((rest[0] || '').toLowerCase() === 'pets') { pp.fp = null; return ['Listed all pets']; }
+      pp.fo = null; return ['Listed all owners'];
+    case 'delete': {
+      const m = tail.match(/^([op])(\d+)$/i); if (!m) return [usage.del, 1];
+      const isPet = m[1].toLowerCase() === 'p', list = isPet ? shownP() : shownO(), i = +m[2] - 1;
+      if (i < 0 || i >= list.length) return ['The index provided is invalid', 1];
+      const gone = list[i];
+      if (isPet) { pp.pets = pp.pets.filter(x => x !== gone); if (pp.fp) pp.fp = pp.fp.filter(x => x !== gone); return [`Deleted Pet: ${gone.n}`]; }
+      pp.owners = pp.owners.filter(x => x !== gone); if (pp.fo) pp.fo = pp.fo.filter(x => x !== gone); return [`Deleted Owner: ${gone.n}`];
+    }
+    case 'clear': pp.owners = []; pp.pets = []; pp.fo = pp.fp = null; return ['Address book has been cleared!'];
+    case 'exit': return ['This demo stays open. Try another command!'];
+    default: return ['Unknown command', 1];
+  }
+}
+$('#ppf').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = ppi.value; if (v.trim()) { pp.hist.push(v); pp.hi = pp.hist.length; }
+  const [msg, err] = run(v);
+  ppo.textContent = msg; ppo.classList.toggle('err', !!err);
+  if (!err) ppi.value = '';
+  ppRender();
+});
+ppi.addEventListener('keydown', e => {
+  if (e.key === 'ArrowUp' && pp.hi > 0) { pp.hi--; ppi.value = pp.hist[pp.hi]; e.preventDefault(); }
+  if (e.key === 'ArrowDown') { pp.hi = Math.min(pp.hist.length, pp.hi + 1); ppi.value = pp.hist[pp.hi] || ''; e.preventDefault(); }
+});
+const examples = ['list pets', 'find pet dog', 'pet n/Mochi s/Rabbit b/Holland Lop a/2 sex/Female', 'owner n/Mei Ling p/98765432 e/mei@mail.com a/5 Kent Ridge Rd', 'delete p1', 'list'];
+$('#ppc').innerHTML = examples.map(x => `<button class="chip" type="button">${esc(x)}</button>`).join('');
+$('#ppc').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; ppi.value = b.textContent; ppi.focus(); });
+ppRender();
+
+/* ---------- Case-99 demo: Level 2 maze from the game's own art ---------- */
+{
+  /* walls as [x, y, w, h, kind] in 12px cells of the 1200px Level 2 maze image; kind 1 inner, 2 outer, 3 door frame */
+  const R = [[43,5,2,11,3],[55,5,2,11,3],[3,14,40,2,2],[57,14,39,2,2],[3,16,2,70,2],[14,16,2,9,1],[55,16,2,8,1],[94,16,2,70,2],[16,23,29,2,1],[69,24,2,16,1],[43,25,2,15,1],[5,32,30,2,1],[45,32,24,2,1],[81,32,13,2,1],[25,40,2,34,1],[55,41,2,33,1],[13,47,12,2,1],[27,47,18,2,1],[57,48,37,2,1],[43,57,2,7,1],[69,57,2,6,1],[27,61,8,2,1],[57,61,12,2,1],[5,62,9,2,1],[45,62,10,2,1],[81,62,13,2,1],[14,72,11,2,1],[35,72,20,2,1],[70,73,12,2,1],[70,75,2,9,1],[5,84,38,2,2],[43,84,2,14,3],[55,84,2,14,3],[57,84,37,2,2]];
+  const X0 = 3, Y0 = 5, V = 93, HB = 4.6, SPD = 24, START = {x: 47.7, y: 6.5};
+  const KEY = {x: 91.4, y: 52.6}, DOOR = {x: 45, y: 88, w: 10, h: 2};
+  const COL = {1: '#444', 2: '#a0a0a0', 3: '#7a5446'};
+  const grid = new Uint8Array(10000);
+  for (const [x, y, w, h] of R) for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) grid[(y + j) * 100 + x + i] = 1;
+  const cv = $('#mzc'), g = cv.getContext('2d'), mzt = $('#mzt'), mzw = $('#mzw');
+  const mz = {x: START.x, y: START.y, key: false, play: false, won: false, t0: 0, face: 1, moving: false, keys: new Set(), raf: 0, last: 0, seen: false};
+  const spr = new Image(); spr.src = 'assets/avery.png'; spr.onload = () => draw();
+  const status = t => { $('#mzs').textContent = t; };
+
+  function solid(cx, cy) {
+    if (cx < X0 || cx >= X0 + V || cy < Y0 || cy >= Y0 + V) return true;
+    if (grid[cy * 100 + cx]) return true;
+    if ((cy < 14 || cy >= 86) && (cx < 45 || cx >= 55)) return true;
+    return !mz.key && cy >= DOOR.y && cy < DOOR.y + DOOR.h && cx >= DOOR.x && cx < DOOR.x + DOOR.w;
+  }
+  function hits(x, y) {
+    for (let cy = Math.floor(y); cy <= Math.floor(y + HB - 1e-6); cy++)
+      for (let cx = Math.floor(x); cx <= Math.floor(x + HB - 1e-6); cx++) if (solid(cx, cy)) return true;
+    return false;
+  }
+  function moveAxis(d, ax) {
+    const s = Math.sign(d);
+    for (let left = Math.abs(d); left > 0; left -= .2) {
+      const st = Math.min(.2, left) * s, nx = ax === 'x' ? mz.x + st : mz.x, ny = ax === 'y' ? mz.y + st : mz.y;
+      if (hits(nx, ny)) { slide(ax, st); return; }
+      mz.x = nx; mz.y = ny;
+    }
+  }
+  function slide(ax, st) { /* nudge round corners so Avery doesn't snag */
+    for (let o = .2; o <= 1.8; o += .2) for (const sg of [-1, 1]) {
+      const ox = ax === 'y' ? sg * o : 0, oy = ax === 'x' ? sg * o : 0;
+      const nx = ax === 'y' ? sg * .2 : 0, ny = ax === 'x' ? sg * .2 : 0;
+      if (!hits(mz.x + ox + (ax === 'x' ? st : 0), mz.y + oy + (ax === 'y' ? st : 0)) && !hits(mz.x + nx, mz.y + ny)) { mz.x += nx; mz.y += ny; return; }
+    }
+  }
+  function step(dt) {
+    const k = mz.keys; let dx = 0, dy = 0;
+    if (k.has('left')) dx--; if (k.has('right')) dx++; if (k.has('up')) dy--; if (k.has('down')) dy++;
+    mz.moving = !!(dx || dy);
+    if (dx && dy) { dx *= Math.SQRT1_2; dy *= Math.SQRT1_2; }
+    if (dx) { mz.face = dx < 0 ? -1 : 1; moveAxis(dx * SPD * dt, 'x'); }
+    if (dy) moveAxis(dy * SPD * dt, 'y');
+    if (!mz.key && dy > 0 && mz.y + HB > DOOR.y - .5 && hits(mz.x, mz.y + .3)) status('The door is locked. Find the key first.');
+    if (!mz.key && Math.hypot(mz.x + HB / 2 - KEY.x, mz.y + HB / 2 - KEY.y) < 3.4) {
+      mz.key = true; $('#mzk').classList.add('got'); $('#mzk span').textContent = 'Key in inventory';
+      status('Got the key! Now head for the door at the bottom.');
+    }
+    if (mz.y >= 92) win();
+  }
+  function drawKey(x, y) {
+    g.save(); g.translate(x, y); g.rotate(-.6);
+    g.fillStyle = 'rgba(244,180,0,.22)'; g.beginPath(); g.arc(0, 0, 3.4, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#f4b400'; g.strokeStyle = '#6b4a00'; g.lineWidth = .3;
+    g.fillRect(-.6, -.35, 3.2, .7); g.strokeRect(-.6, -.35, 3.2, .7);
+    g.fillRect(1.8, .35, .55, .8); g.fillRect(1, .35, .55, .6);
+    g.beginPath(); g.arc(-1.6, 0, 1.15, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(-1.6, 0, .42, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  function draw(now = performance.now()) {
+    const W = cv.width; if (!W) return;
+    const s = W / V;
+    g.setTransform(s, 0, 0, s, -X0 * s, -Y0 * s);
+    g.fillStyle = '#e4e4e4'; g.fillRect(X0, Y0, V, V);
+    g.fillStyle = '#fff'; g.fillRect(5, 16, 89, 68); g.fillRect(45, Y0, 10, V);
+    for (const [x, y, w, h, k] of R) { g.fillStyle = COL[k]; g.fillRect(x, y, w, h); }
+    g.fillStyle = '#8b5a2b';
+    if (!mz.key) { g.fillRect(DOOR.x, DOOR.y, DOOR.w, DOOR.h); g.fillStyle = '#f4b400'; g.fillRect(DOOR.x + 4.6, DOOR.y + .6, .8, .8); }
+    else g.fillRect(DOOR.x, DOOR.y, .7, 7);
+    if (!mz.key) drawKey(KEY.x, KEY.y + (reduce ? 0 : Math.sin(now / 300) * .4));
+    const px = mz.x + HB / 2, py = mz.y + HB, ph = 7.2, pw = ph * 17 / 27;
+    const bob = mz.moving && !reduce ? Math.abs(Math.sin(now / 90)) * .5 : 0;
+    g.fillStyle = 'rgba(0,0,0,.16)'; g.beginPath(); g.ellipse(px, py - .2, 2, .7, 0, 0, Math.PI * 2); g.fill();
+    if (spr.naturalWidth) {
+      g.save(); g.imageSmoothingEnabled = false; g.translate(px, py - bob); g.scale(mz.face, 1);
+      g.drawImage(spr, -pw / 2, -ph, pw, ph); g.restore();
+    }
+  }
+  function loop(now) {
+    const dt = Math.min(.05, (now - (mz.last || now)) / 1000); mz.last = now;
+    if (mz.play) { step(dt); if (mz.play) $('#mztime').textContent = ((now - mz.t0) / 1000).toFixed(1) + ' s'; }
+    draw(now);
+    mz.raf = mz.seen ? requestAnimationFrame(loop) : 0;
+  }
+  function start() {
+    Object.assign(mz, {x: START.x, y: START.y, key: false, play: true, won: false, t0: performance.now(), face: 1});
+    mz.keys.clear(); mzt.hidden = true; mzw.hidden = true;
+    $('#mzk').classList.remove('got'); $('#mzk span').textContent = 'No key yet';
+    status('Find the key, then the door'); cv.focus({preventScroll: true});
+  }
+  function win() {
+    mz.play = false; mz.won = true; mz.keys.clear();
+    const t = (performance.now() - mz.t0) / 1000; let best = 0;
+    try { best = +localStorage.getItem('c99best') || 0; if (!best || t < best) { best = t; localStorage.setItem('c99best', t.toFixed(1)); } } catch (e) { best = 0; }
+    $('#mztime').textContent = t.toFixed(1) + ' s';
+    $('#mzres').textContent = `You escaped in ${t.toFixed(1)} s` + (best ? ` · your best is ${best.toFixed(1)} s` : '');
+    mzw.hidden = false; status('Level complete!');
+  }
+  $('#mzgo').addEventListener('click', start);
+  $('#mzagain').addEventListener('click', start);
+  const KM = {arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down'};
+  cv.addEventListener('keydown', e => {
+    const d = KM[e.key.toLowerCase()];
+    if (e.key === 'Enter' && !mz.play) { start(); return; }
+    if (!d) return;
+    e.preventDefault();
+    if (!mz.play && !mz.won) start();
+    if (mz.play) mz.keys.add(d);
+  });
+  cv.addEventListener('keyup', e => { const d = KM[e.key.toLowerCase()]; if (d) mz.keys.delete(d); });
+  cv.addEventListener('blur', () => mz.keys.clear());
+  const pad = $('#dpad');
+  pad.addEventListener('pointerdown', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    e.preventDefault();
+    if (!mz.play && !mz.won) start();
+    if (mz.play) { mz.keys.add(b.dataset.d); b.setPointerCapture(e.pointerId); }
+  });
+  const lift = e => { const b = e.target.closest('button'); if (b) mz.keys.delete(b.dataset.d); };
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => pad.addEventListener(t, lift));
+  pad.addEventListener('contextmenu', e => e.preventDefault());
+  const fit = () => {
+    const w = Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1));
+    if (w && cv.width !== w) { cv.width = cv.height = w; draw(); }
+  };
+  const mzro = new ResizeObserver(fit); mzro.observe(cv);
+  const mzvis = new IntersectionObserver(es => {
+    for (const e of es) {
+      mz.seen = e.isIntersecting;
+      if (mz.seen && !mz.raf) { mz.last = 0; mz.raf = requestAnimationFrame(loop); }
+    }
+  }, {threshold: .05});
+  mzvis.observe(cv);
+}
+
+/* ---------- contact ---------- */
+$('#copy').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('aaron.rodrigues@u.nus.edu'); b.textContent = 'Copied!'; }
+  catch { b.textContent = 'Select the address below'; getSelection().selectAllChildren($('#mail')); }
+  setTimeout(() => b.textContent = 'Copy email', 2200);
+});
+
+/* ---------- skills pit ---------- */
+const skills = [
+  ['lang', ['Java','Python','TypeScript','JavaScript','SQL','C#','C','JCL']],
+  ['fw', ['FastAPI','React','SQLAlchemy','Pandas','JavaFX','Unity']],
+  ['data', ['PostgreSQL','RabbitMQ','DynamoDB']],
+  ['ops', ['Docker','Git','GitHub Actions','AWS','HTML','CSS']],
+  ['way', ['Microservices','Modular monolith','Test automation','Agile']]
+];
+const colour = {lang:'var(--red)', fw:'var(--green)', data:'var(--purple)', ops:'var(--blue)', way:'var(--orange)'};
+const pit = $('#pit');
+pit.innerHTML = skills.flatMap(([k, list]) => list.map(s => `<span class="cap${k === 'way' ? ' o' : ''}" data-k="${k}" style="--c:${colour[k]}">${esc(s)}</span>`)).join('');
+
+function startPhysics() {
+  const M = window.Matter;
+  if (!M || reduce) return;
+  const {Engine, Bodies, Body, Composite, Constraint} = M;
+  pit.classList.add("phys");
+  const eng = Engine.create(); eng.gravity.y = 1.1;
+  let W = pit.clientWidth, H = pit.clientHeight, walls = [];
+  const T = 400, rnd = (a, b) => a + Math.random() * (b - a);
+  function makeWalls() {
+    if (walls.length) Composite.remove(eng.world, walls);
+    walls = [
+      Bodies.rectangle(W / 2, H + T / 2, W + T * 2, T, {isStatic: true}),
+      Bodies.rectangle(-T / 2, H / 2 - H, T, H * 4, {isStatic: true}),
+      Bodies.rectangle(W + T / 2, H / 2 - H, T, H * 4, {isStatic: true}),
+      Bodies.rectangle(W / 2, -H * 1.6 - T / 2, W + T * 2, T, {isStatic: true})
+    ];
+    Composite.add(eng.world, walls);
+  }
+  makeWalls();
+  const items = [...pit.querySelectorAll('.cap')].map(el => {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const b = Bodies.rectangle(rnd(w / 2 + 4, W - w / 2 - 4), -rnd(40, H * 1.4), w, h,
+      {chamfer: {radius: h / 2 - 1}, restitution: .35, friction: .1, frictionAir: .012, density: .0018});
+    Body.setAngle(b, rnd(-.5, .5));
+    el.style.transform = `translate(${b.position.x - w / 2}px,${b.position.y - h / 2}px)`;
+    return {el, b, w, h, k: el.dataset.k};
+  });
+  Composite.add(eng.world, items.map(i => i.b));
+  const pusher = Bodies.circle(-999, -999, 24, {isStatic: true});
+  Composite.add(eng.world, pusher);
+
+  function draw() {
+    for (const it of items) {
+      const {x, y} = it.b.position;
+      it.el.style.transform = `translate(${(x - it.w / 2).toFixed(1)}px,${(y - it.h / 2).toFixed(1)}px) rotate(${it.b.angle.toFixed(3)}rad)`;
+    }
+  }
+  let raf = 0, last = 0, acc = 0;
+  function tick(t) {
+    acc += Math.min(64, t - (last || t)); last = t;
+    let n = 0;
+    while (acc >= 1000 / 60 && n++ < 4) { Engine.update(eng, 1000 / 60); acc -= 1000 / 60; }
+    draw(); raf = requestAnimationFrame(tick);
+  }
+  const vis = new IntersectionObserver(es => {
+    for (const e of es) {
+      if (e.isIntersecting && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+      else if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+  }, {threshold: .05});
+  vis.observe(pit);
+
+  const pos = e => { const r = pit.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
+  let drag = null, held = null, idle = 0;
+  pit.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.cap'); if (!el) return;
+    const it = items.find(i => i.el === el), p = pos(e), b = it.b;
+    drag = Constraint.create({pointA: p, bodyB: b, pointB: {x: p.x - b.position.x, y: p.y - b.position.y}, stiffness: .18, damping: .12, length: 0});
+    Composite.add(eng.world, drag);
+    held = el; el.classList.add('held'); el.setPointerCapture(e.pointerId);
+    Body.setPosition(pusher, {x: -999, y: -999});
+    e.preventDefault();
+  });
+  pit.addEventListener('pointermove', e => {
+    const p = pos(e);
+    if (drag) drag.pointA = p;
+    else if (e.pointerType === 'mouse') {
+      Body.setPosition(pusher, p, true);
+      clearTimeout(idle); idle = setTimeout(() => Body.setPosition(pusher, {x: -999, y: -999}), 700);
+    }
+  });
+  const release = () => {
+    if (drag) { Composite.remove(eng.world, drag); drag = null; }
+    if (held) { held.classList.remove('held'); held = null; }
+  };
+  pit.addEventListener('pointerup', release);
+  pit.addEventListener('pointercancel', release);
+  pit.addEventListener('pointerleave', e => { if (!drag) Body.setPosition(pusher, {x: -999, y: -999}); });
+
+  $('#cats').addEventListener('click', e => {
+    const b = e.target.closest('.cat'); if (!b) return;
+    for (const it of items) if (it.k === b.dataset.k) Body.setVelocity(it.b, {x: rnd(-7, 7), y: rnd(-20, -14)}), Body.setAngularVelocity(it.b, rnd(-.25, .25));
+  });
+  $('#shake').addEventListener('click', () => {
+    for (const it of items) Body.setVelocity(it.b, {x: rnd(-14, 14), y: rnd(-18, -6)}), Body.setAngularVelocity(it.b, rnd(-.3, .3));
+  });
+  $('#tidy').addEventListener('click', () => {
+    for (const it of items) {
+      Body.setPosition(it.b, {x: rnd(it.w / 2 + 4, W - it.w / 2 - 4), y: -rnd(40, H * 1.4)});
+      Body.setVelocity(it.b, {x: 0, y: 0}); Body.setAngle(it.b, rnd(-.5, .5)); Body.setAngularVelocity(it.b, 0);
+    }
+  });
+  const ro = new ResizeObserver(() => {
+    const nw = pit.clientWidth, nh = pit.clientHeight;
+    if (nw === W && nh === H) return;
+    W = nw; H = nh; makeWalls();
+    for (const it of items) {
+      const {x, y} = it.b.position;
+      if (x > W - it.w / 2 || x < it.w / 2 || y > H) Body.setPosition(it.b, {x: Math.min(Math.max(x, it.w / 2 + 4), W - it.w / 2 - 4), y: Math.min(y, H - it.h)});
+    }
+  });
+  ro.observe(pit);
+}
+function loadMatter(srcs) {
+  if (reduce) { $('#pithint').textContent = 'Motion is reduced on your device, so the capsules stay put.'; return; }
+  const s = document.createElement('script');
+  s.src = srcs[0];
+  s.onload = startPhysics;
+  s.onerror = () => srcs.length > 1 ? loadMatter(srcs.slice(1)) : ($('#pithint').textContent = 'The physics library could not load, so the capsules stay put.');
+  document.body.append(s);
+}
+loadMatter(['https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js', 'https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js']);
+}
+</script>
+</body>
+</html>
